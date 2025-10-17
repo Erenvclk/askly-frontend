@@ -1,26 +1,28 @@
-import { createContext, useState, useContext } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 
-const AuthContext = createContext(); // başlangıçta boş context oluşturur
+const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
 
-  const login = (email, password) => {
-    if (email && password) {
-      setUser({ email });
-      return true;
-    }
-    return false;
+  // Tarayıcı yenilendiğinde localStorage'daki kullanıcıyı geri yükle
+  useEffect(() => {
+    const storedUser = localStorage.getItem("askly_user");
+    if (storedUser) setUser(JSON.parse(storedUser));
+  }, []);
+
+  const login = (userData) => {
+    localStorage.setItem("askly_user", JSON.stringify(userData));
+    setUser(userData);
   };
 
-  const register = (email, password) => {
-    setUser({ email });
+  const logout = () => {
+    localStorage.removeItem("askly_user");
+    setUser(null);
   };
-
-  const logout = () => setUser(null);
 
   return (
-    <AuthContext.Provider value={{ user, login, register, logout }}>
+    <AuthContext.Provider value={{ user, setUser, login, logout }}>
       {children}
     </AuthContext.Provider>
   );

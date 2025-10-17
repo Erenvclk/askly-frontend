@@ -1,47 +1,81 @@
 import { useState } from "react";
-import { useAuth } from "../context/AuthContext";
 import { useNavigate, Link } from "react-router-dom";
 
 export default function Register() {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const { register } = useAuth();
   const navigate = useNavigate();
+  const [form, setForm] = useState({ username: "", email: "", password: "" });
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
-  const handleSubmit = (e) => {
+  const handleChange = (e) => {
+    setForm({ ...form, [e.target.name]: e.target.value });
+  };
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    register(email, password);
-    navigate("/dashboard");
+    setLoading(true);
+    setError("");
+
+    try {
+      const res = await fetch("/api/auth/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+      const data = await res.json();
+
+      if (!res.ok) throw new Error(data.error);
+      alert("Kayıt başarılı! 🎉");
+      navigate("/login");
+    } catch (err) {
+      setError(err.message || "Kayıt başarısız");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
-    <div className="flex items-center justify-center h-screen bg-gray-100">
-      <form onSubmit={handleSubmit} className="bg-white p-8 rounded-2xl shadow-md w-96">
-        <h2 className="text-2xl font-semibold mb-6 text-center">Kayıt Ol</h2>
+    <div className="flex flex-col items-center justify-center min-h-screen">
+      <h1 className="mb-4 text-3xl font-bold">Kayıt Ol</h1>
+      <form onSubmit={handleSubmit} className="flex flex-col gap-3 w-72">
+        <input
+          type="text"
+          name="username"
+          placeholder="Kullanıcı adı"
+          onChange={handleChange}
+          required
+          className="p-2 border rounded"
+        />
         <input
           type="email"
+          name="email"
           placeholder="E-posta"
-          className="w-full mb-3 p-2 border rounded-lg"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
+          onChange={handleChange}
+          required
+          className="p-2 border rounded"
         />
         <input
           type="password"
+          name="password"
           placeholder="Şifre"
-          className="w-full mb-4 p-2 border rounded-lg"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
+          onChange={handleChange}
+          required
+          className="p-2 border rounded"
         />
         <button
-          type="submit"
-          className="w-full bg-green-600 text-white py-2 rounded-lg hover:bg-green-700 transition"
+          disabled={loading}
+          className="p-2 text-white bg-blue-500 rounded hover:bg-blue-600"
         >
-          Kayıt Ol
+          {loading ? "Kaydediliyor..." : "Kayıt Ol"}
         </button>
-        <p className="text-sm text-center mt-4">
-          Zaten hesabın var mı? <Link to="/" className="text-green-600">Giriş yap</Link>
-        </p>
+        {error && <p className="text-sm text-red-500">{error}</p>}
       </form>
+      <p className="mt-4 text-sm text-gray-500">
+        Zaten hesabın var mı?{" "}
+        <Link to="/login" className="text-blue-500 hover:underline">
+          Giriş yap
+        </Link>
+      </p>
     </div>
   );
 }
