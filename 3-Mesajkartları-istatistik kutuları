@@ -1,0 +1,5 @@
+bu bolumde 3 temel bileşen var
+
+1. stastscard.jsx - kullanıcaya genel istatistik göstercek
+2. MessageCard.jsx - gelen anonim mesajları listeleyecek
+3. Dashboard.jsx - bunları gride yerleştirip mock veri ile çalışacak

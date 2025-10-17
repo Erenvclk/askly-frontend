@@ -1,0 +1,9 @@
+projenın Login ve Register sayfalrında ne öğrenilcek? 
+form olursturma
+state yonetimi
+mock kullanıcı datasıyla giriş / çıkıs aksı
+
+Gerçek projelerde kullanıcı kimliği yönetimi AUTH her zaman ilk adımdır.
+bu adım dogru olusa backend eklendiğinde hiçbir şeyi yenıden yazmak zorunda kalmazsın.
+bu durmda yani backend omadıgında " mock auth context " kurulur.
+backend geldiğnde sadece api baglantısı değişecek, mantyık aynı kalıcak

@@ -1,0 +1,12 @@
+Bu adım, projenin frontend olarak tam kapanışıdır.
+Yani proje teslim ettiğinde artık:
+
+Kullanıcı giriş yapacak,
+
+Linkini kopyalayabilecek,
+
+Başkaları o linkten mesaj gönderebilecek,
+
+Dashboard’da gelen mesajları görebilecek.
+
+Hepsi frontend mock olarak (backend olmadan) çalışacak, ama mimari backend’e %100 hazır olacak.
